@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+
+model User {
+  id Int @id @default(autoincrement()) 
+  // `id`: The name of the field (a column in the DB)
+  // `Int`: The data type (PostgreSQL `INTEGER`)
+  // `@id`: Marks this field as the primary key
+  // `@default(autoincrement())`: Auto-increments the value (like SERIAL in PostgreSQL)
+
+  name String
+  // `name`: The field name
+  // `String`: Type for storing text (PostgreSQL `TEXT` or `VARCHAR`)
+
+  email String @unique  
+  // `email`: Field to store user's email
+  // `String`: Text data type
+  // `@unique`: Ensures that every email is unique in the database
+
+  age Int
+  isMarried Boolean
+  nationality String
+  
+}
+
